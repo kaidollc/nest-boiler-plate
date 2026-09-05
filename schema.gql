@@ -1,0 +1,581 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type UserProfile {
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime
+  createdBy: Int
+  updatedBy: Int
+  deletedBy: Int
+  id: Int!
+  firstName: String!
+  lastName: String
+  phone: String
+  address: String
+  profilePicture: String
+  fullName: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type UserRole {
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime
+  createdBy: Int
+  updatedBy: Int
+  deletedBy: Int
+  id: Int!
+  userId: Int!
+  roleId: Int!
+}
+
+type Role {
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime
+  createdBy: Int
+  updatedBy: Int
+  deletedBy: Int
+  id: Int!
+  name: String!
+  description: String
+}
+
+type Notification {
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime
+  createdBy: Int
+  updatedBy: Int
+  deletedBy: Int
+  id: Int!
+  userId: Int
+  title: String!
+  message: String!
+  isShowable: Boolean
+  redirectAction: String
+  redirectId: String
+  isRead: Boolean!
+}
+
+type Country {
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime
+  createdBy: Int
+  updatedBy: Int
+  deletedBy: Int
+  countryId: Int!
+  name: String!
+}
+
+type State {
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime
+  createdBy: Int
+  updatedBy: Int
+  deletedBy: Int
+  stateId: Int!
+  name: String!
+  countryId: Int
+  country: Country
+  cities: [City!]
+}
+
+type City {
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime
+  createdBy: Int
+  updatedBy: Int
+  deletedBy: Int
+  cityId: Int!
+  name: String!
+  stateId: Int
+  state: State
+}
+
+type Location {
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime
+  createdBy: Int
+  updatedBy: Int
+  deletedBy: Int
+  locationId: Int!
+  name: String!
+  description: String
+}
+
+type AuthenticatedUserResponseDto {
+  id: Int
+  email: String
+  username: String
+  roleIds: [Int!]!
+  failedAttempts: Int
+  lastFailedAttempt: DateTime
+  accountLockedUntil: DateTime
+  mfaEnabled: Boolean
+  status: UserStatusEnum!
+  createdByType: UserCreatedByEnum!
+  Profile: UserProfile!
+  UserRoleMappings: [UserRole!]!
+  createdAt: DateTime!
+
+  """Assigned location IDs (staff listing)"""
+  assignedLocationIds: [Int!]
+
+  """Comma-separated assigned location names (staff listing)"""
+  assignedLocationNames: String
+  Roles: String
+}
+
+"""Options for user status"""
+enum UserStatusEnum {
+  active
+  disabled
+  pending
+  passwordReset
+}
+
+"""User created by which type"""
+enum UserCreatedByEnum {
+  user
+  self
+  seed
+}
+
+type UserForAdminResponseDto {
+  id: Int
+  email: String
+  username: String
+  roleIds: [Int!]!
+  failedAttempts: Int
+  lastFailedAttempt: DateTime
+  accountLockedUntil: DateTime
+  mfaEnabled: Boolean
+  status: UserStatusEnum!
+  createdByType: UserCreatedByEnum!
+  Profile: UserProfile!
+  UserRoleMappings: [UserRole!]!
+  createdAt: DateTime!
+
+  """Assigned location IDs from entity_config"""
+  assignedLocationIds: [Int!]
+
+  """Comma-separated assigned location names (staff listing)"""
+  assignedLocationNames: String
+  Roles: String
+  userName: String!
+}
+
+type LoginResponseDto {
+  """JWT Access Token"""
+  accessToken: String!
+
+  """Authenticated user details"""
+  user: AuthenticatedUserResponseDto
+
+  """True if MFA is enabled and required for full access"""
+  mfaRequired: Boolean!
+
+  """
+  True if employee has not logged in yet. Employee need to update password on first login
+  """
+  forcePasswordReset: Boolean!
+
+  """
+  True if employee has not logged in yet. Employee need to verify the email on first login
+  """
+  forceEmailVerification: Boolean!
+}
+
+type ResetPasswordResponseDto {
+  userName: String!
+  oneTimePassword: String!
+}
+
+type ForgotPasswordVerifyResponseDto {
+  """JWT for resetting password, valid for 2 days"""
+  accessToken: String!
+}
+
+type CreateUserResponseDto {
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime
+  createdBy: Int
+  updatedBy: Int
+  deletedBy: Int
+  id: Int!
+  username: String!
+  status: UserStatusEnum!
+  createdByType: UserCreatedByEnum!
+  Profile: UserProfile!
+  oneTimePassword: String
+}
+
+type UsersResponse {
+  rows: [AuthenticatedUserResponseDto!]!
+  count: Int
+}
+
+type RoutePermissionDetailDto {
+  routeFrontendId: Int!
+  routePath: String!
+  routeLabel: String
+  permission: Int!
+  allowedActions: [String!]!
+}
+
+type GetRolePermissionsResponseDto {
+  roleId: Int!
+  roleName: String!
+  permissions: [RoutePermissionDetailDto!]!
+}
+
+type AvailableRouteForRoleDto {
+  id: Int!
+  path: String!
+  label: String
+  module: String
+  currentPermission: Int!
+  allowedActions: [String!]!
+}
+
+type RouteFrontendItemDto {
+  id: Int!
+  path: String!
+  label: String
+  module: String
+  action: Int
+}
+
+type PermissionsForUserRolesItemDto {
+  routeFrontendId: Int!
+
+  """Route frontend (resolved)"""
+  routeFrontend: RouteFrontendItemDto
+  permission: Int!
+  allowedActions: [String!]!
+}
+
+type RolesResponse {
+  rows: [Role]
+  count: Int
+}
+
+type LocationResponse {
+  rows: [Location!]!
+  count: Int
+}
+
+type NotificationsResponseDto {
+  rows: [Notification]
+  count: Int
+}
+
+type Query {
+  root: DateTime!
+
+  """Check if a username is available for registration."""
+  validateUsername(username: String!): Boolean!
+  recipients(recipientsFilterRequest: UsersFilterRequestDto!): UsersResponse!
+  user(userId: Int!): AuthenticatedUserResponseDto
+
+  """Fetch user by Id for Admin only."""
+  getUserForAdmin(userId: Int!): UserForAdminResponseDto
+  donors(donorsFilterRequest: UsersFilterRequestDto!): UsersResponse!
+  donees(doneesFilterRequest: UsersFilterRequestDto!): UsersResponse!
+  staffUsers(filter: StaffUsersFilterRequestDto, pagination: BasePaginationRequest = {skip: 0, take: 10, sortByColumn: "createdAt", sortOrder: "ASC"}, includeDeleted: Boolean = false): UsersResponse!
+  roles(pagination: BasePaginationRequest = {skip: 0, take: 10, sortByColumn: "createdAt", sortOrder: "ASC"}, includeDeleted: Boolean): RolesResponse
+  lkpRoles: [Role]
+  role(id: Int!): Role!
+
+  """Get all permissions for a role"""
+  getRolePermissions(roleId: Float!): GetRolePermissionsResponseDto!
+
+  """Get all available routes for a role"""
+  getAvailableRoutesForRole(roleId: Float!): [AvailableRouteForRoleDto!]!
+
+  """Check if a role has a specific permission for a route"""
+  checkRolePermission(roleId: Int!, routeFrontendId: Int!, requiredPermission: PermissionEnum!): Boolean!
+
+  """Get combined permissions for multiple roles (e.g. user roles)"""
+  getPermissionsForUserRoles: [PermissionsForUserRolesItemDto!]!
+  locations(pagination: BasePaginationRequest = {skip: 0, take: 10, sortByColumn: "createdAt", sortOrder: "ASC"}, includeDeleted: Boolean): LocationResponse
+  location(id: Int!, includeDeleted: Boolean): Location!
+  notifications(notificationsFilterRequest: NotificationFilterRequestDto = {skip: 0, take: 10, sortByColumn: "createdAt", sortOrder: "DESC"}): NotificationsResponseDto
+  countUnreadNotifications: Int!
+  markAllNotificationsAsRead: Int!
+}
+
+input UsersFilterRequestDto {
+  skip: Int! = 0
+  take: Int! = 10
+  sortByColumn: String = "createdAt"
+  sortOrder: String = "DESC"
+  status: UserStatusEnum
+  name: String
+  email: String
+  username: String
+  phone: String
+  createdByType: UserCreatedByEnum
+}
+
+input StaffUsersFilterRequestDto {
+  skip: Int! = 0
+  take: Int! = 10
+  sortByColumn: String = "createdAt"
+  sortOrder: String = "DESC"
+  status: UserStatusEnum
+  name: String
+  email: String
+  username: String
+  phone: String
+  createdByType: UserCreatedByEnum
+  roleIds: [Int]
+}
+
+input BasePaginationRequest {
+  skip: Int! = 0
+  take: Int! = 10
+  sortByColumn: String = "createdAt"
+  sortOrder: String = "DESC"
+}
+
+"""All possible permissions"""
+enum PermissionEnum {
+  READ
+  CREATE
+  UPDATE
+  DELETE
+  ADMIN
+}
+
+input NotificationFilterRequestDto {
+  skip: Int! = 0
+  take: Int! = 10
+  sortByColumn: String = "createdAt"
+  sortOrder: String = "DESC"
+  id: Int
+  userId: Int
+  keyword: String
+  message: String
+
+  """Only show notifications that are showable to the user"""
+  isShowable: Boolean = false
+
+  """
+  If true, show all notifications to the user, regardless of the isShowable flag, if false then react a/c to isShowable flag
+  """
+  showAll: Boolean = false
+  redirectAction: String
+  redirectId: String
+  isRead: Boolean
+  fromDate: String
+  toDate: String
+}
+
+type Mutation {
+  """
+  Step 1: Validate email and send OTP for forgot password. OTP is sent by email.
+  """
+  forgotPasswordRequest(input: ForgotPasswordRequestDto!): Boolean!
+
+  """Step 2: Verify OTP and get a JWT to reset password."""
+  forgotPasswordVerifyOtp(input: ForgotPasswordVerifyOtpDto!): ForgotPasswordVerifyResponseDto!
+
+  """
+  Step 3: Set new password. Requires JWT from step 2 in Authorization header.
+  """
+  forgotPasswordReset(newPassword: String!): Boolean!
+
+  """Change password."""
+  changePassword(oldPassword: String!, newPassword: String!): Boolean!
+
+  """Logs in a user and returns authentication token"""
+  login(loginRequest: LoginRequestDto!): LoginResponseDto!
+  forceChangePassword(newPassword: String!): Boolean!
+  resetPassword(userId: Int!): ResetPasswordResponseDto!
+
+  """
+  Validate username and send a forgot password OTP email to the user email on record.
+  """
+  forgotPasswordByUsername(input: ForgotPasswordByUsernameRequestDto!): Boolean!
+  verifyOtp(verifyOtpRequest: VerifyOtpRequestDto!): String!
+  registerRecipient(recipientRequest: CreateUserRequestDto!): CreateUserResponseDto!
+  selfRegisterRecipient(recipientRequest: CreateUserRequestDto!): CreateUserResponseDto!
+  testMutation: String!
+  updateUserProfile(updateUserProfileRequest: UpdateUserProfileRequestDto!, profilePicture: [Upload!]): UserProfile!
+  deleteUser(userId: Int!): Boolean!
+  createRole(createRoleRequest: CreateRoleRequestDto!): Role
+  updateRole(updateRoleRequest: UpdateRoleRequestDto!): Role!
+  toggleRole(id: Int!): Boolean
+
+  """
+  Registers user (recipient/donor/donee) with roleId 3/4/5 or "staff users" respectively.
+  """
+  registerUser(registerUserRequest: CreateUserRequestDto!): CreateUserResponseDto!
+  assignRoles(assignRolesRequest: BulkAssignUserRolesRequestDto!): Boolean!
+  updateUserRoles(updateRolesRequest: BulkAssignUserRolesRequestDto!): Boolean!
+
+  """Assign given permissions to a role"""
+  assignRolePermissions(assignRolePermissionRequest: AssignPermissionsRequestDto!): Boolean!
+
+  """Update given permissions for a role"""
+  updateRolePermissions(updateRolePermissionRequest: UpdatePermissionsRequestDto!): Boolean!
+
+  """Remove all permissions from a role"""
+  removeRolePermissions(roleId: Int!): Boolean!
+
+  """Remove a specific permission from a role"""
+  removeRolePermission(roleId: Int!, routeFrontendId: Float!): Boolean!
+  createLocation(createLocationRequest: CreateLocationRequestDto!): Location!
+  updateLocation(updateLocationRequest: UpdateLocationRequestDto!): Location!
+  removeLocation(id: Int!): Boolean!
+  saveFcmToken(saveFcmTokenRequest: FcmTokenDto!): Boolean!
+  removeFcmToken(removeFcmTokenRequest: DeleteFcmTokenRequestDto!): Boolean!
+  testPushNotificationForBackendOnly: Boolean!
+  sendPushNotification(sendPushNotificationRequest: SendPushNotificationRequestDto!): Boolean!
+  sendPushNotifications(sendPushNotificationRequest: SendPushNotificationRequestDto!): Boolean!
+  markNotificationAsRead(notificationId: Int!): Boolean!
+  hideNotification(notificationId: Int!): Boolean!
+}
+
+input ForgotPasswordRequestDto {
+  """Email address to send OTP for forgot password"""
+  email: String!
+}
+
+input ForgotPasswordVerifyOtpDto {
+  email: String!
+  code: String!
+}
+
+input LoginRequestDto {
+  """Username of the user"""
+  username: String!
+
+  """Password of the user"""
+  password: String!
+}
+
+input ForgotPasswordByUsernameRequestDto {
+  """User name to validate for forgot password"""
+  username: String!
+}
+
+input VerifyOtpRequestDto {
+  code: String!
+  username: String!
+}
+
+input CreateUserRequestDto {
+  username: String!
+  password: String
+  email: String
+  firstName: String!
+  lastName: String
+  phone: String
+  address: String
+  roleIds: [Int!]
+}
+
+input UpdateUserProfileRequestDto {
+  userId: Int
+  firstName: String!
+  lastName: String
+  phone: String
+  address: String
+
+  """Assigned location IDs for staff user"""
+  assignedLocationIds: [Int!]
+  roleIds: [Int!]
+}
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
+
+input CreateRoleRequestDto {
+  name: String!
+  description: String
+}
+
+input UpdateRoleRequestDto {
+  name: String
+  description: String
+  id: Int!
+}
+
+input BulkAssignUserRolesRequestDto {
+  userId: Int!
+  roleIds: [Int!]!
+}
+
+input AssignPermissionsRequestDto {
+  roleId: Int!
+  permissions: [RoutePermissionRequestDto!]!
+}
+
+input RoutePermissionRequestDto {
+  routeFrontendId: Int!
+  permission: Int!
+}
+
+input UpdatePermissionsRequestDto {
+  roleId: Int!
+  permissions: [RoutePermissionRequestDto!]!
+}
+
+input CreateLocationRequestDto {
+  name: String!
+  description: String
+  defaultBankId: Int
+}
+
+input UpdateLocationRequestDto {
+  name: String
+  description: String
+  defaultBankId: Int
+  locationId: Int!
+}
+
+input FcmTokenDto {
+  fcmToken: String
+  platformType: String
+  deviceId: String!
+  voipToken: String
+}
+
+input DeleteFcmTokenRequestDto {
+  platformType: String!
+  deviceId: String!
+}
+
+input SendPushNotificationRequestDto {
+  fcmTokens: [String!]!
+  title: String!
+  body: String!
+
+  """Priority to send push notification."""
+  priority: PushNotificationPriorityEnum
+  action: String
+}
+
+"""Priority for sending push notification"""
+enum PushNotificationPriorityEnum {
+  High
+  Normal
+}
+
+type Subscription {
+  unreadCountUpdated: Int!
+}

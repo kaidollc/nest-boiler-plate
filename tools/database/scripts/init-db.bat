@@ -1,0 +1,3 @@
+@echo off
+echo Initializing MySQL user and database...
+mysql -u root -p < tools\database\scripts\mysql-init.sql
